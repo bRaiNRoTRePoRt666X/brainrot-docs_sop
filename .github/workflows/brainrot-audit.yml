@@ -1,0 +1,86 @@
+name: 🧠 Weekly Brainrot Audit
+
+on:
+  schedule:
+    # Every Sunday at 4:20pm PST (00:20 UTC Monday)
+    - cron: '20 0 * * 0'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  brainrot-audit:
+    runs-on: ubuntu-latest
+    name: Audit the Chaos
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Check for new SOPs
+        run: |
+          echo "📋 Checking for new SOPs..."
+          SOP_COUNT=$(find sops/ -name "*.md" | wc -l)
+          echo "Found $SOP_COUNT SOP(s)"
+
+      - name: Check idea bank
+        run: |
+          echo "🧠 Checking brainrot-idea-bank.md..."
+          if [ -f brainrot-idea-bank.md ]; then
+            IDEA_COUNT=$(grep -c "^\- \[ \]" brainrot-idea-bank.md || echo "0")
+            echo "Available ideas: $IDEA_COUNT"
+          else
+            echo "❌ Idea bank not found!"
+            exit 1
+          fi
+
+      - name: Check engagement log
+        run: |
+          echo "📊 Checking engagement-log.md..."
+          if [ -f engagement-log.md ]; then
+            echo "✅ Engagement log exists"
+          else
+            echo "❌ Engagement log not found!"
+            exit 1
+          fi
+
+      - name: Check bible integrity
+        run: |
+          echo "📖 Verifying the sacred texts..."
+          if [ -f bible.md ]; then
+            COMMANDMENT_COUNT=$(grep -c "^[0-9]\." bible.md || echo "0")
+            echo "Commandments found: $COMMANDMENT_COUNT"
+          else
+            echo "❌ The Bible is missing! Chaos has no bounds!"
+            exit 1
+          fi
+
+      - name: Generate audit report
+        run: |
+          echo "## 🧠 Weekly Brainrot Audit Report" > audit-report.md
+          echo "" >> audit-report.md
+          echo "**Audit Date:** $(date)" >> audit-report.md
+          echo "" >> audit-report.md
+          echo "### Status" >> audit-report.md
+          echo "- ✅ SOPs: Present" >> audit-report.md
+          echo "- ✅ Idea Bank: Present" >> audit-report.md
+          echo "- ✅ Engagement Log: Present" >> audit-report.md
+          echo "- ✅ Bible: Present" >> audit-report.md
+          echo "" >> audit-report.md
+          echo "### Summary" >> audit-report.md
+          echo "The brainrot flows strong. Keep rotting." >> audit-report.md
+          cat audit-report.md
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: brainrot-audit-report
+          path: audit-report.md
+
+      - name: Final vibes check
+        run: |
+          echo ""
+          echo "🌀 BRAINROT AUDIT COMPLETE"
+          echo "💀 Skull emoji count: adequate"
+          echo "🔥 666 energy: optimal"
+          echo "🧠 Brain cells remaining: minimal"
+          echo ""
+          echo "Keep the rot flowing."
